@@ -1,0 +1,257 @@
+TECHNICAL DOCUMENTATION - SOCIAL NETWORK SYSTEM
+=============================================
+
+1. TECHNOLOGY STACK
+------------------
+
+Programming Language:
+- C (C99 standard)
+- Standard C Libraries used:
+  * stdio.h - Input/output operations
+  * stdlib.h - Memory allocation, random numbers
+  * string.h - String manipulation
+  * stdbool.h - Boolean type support
+  * time.h - Timestamp management
+
+Compilation:
+- GCC (GNU Compiler Collection)
+- Compilation flags: Standard optimization
+- Platform support: Windows, Linux, macOS
+
+Data Storage:
+- Binary file system
+- Persistent storage in dedicated directory
+- File formats: Custom binary structures
+
+2. CORE DATA STRUCTURES
+----------------------
+
+2.1 Graph Implementation
+    - Type: Undirected Graph
+    - Storage: Adjacency List
+    - Structure:
+        ```c
+        typedef struct Node {
+            char name[MAX_NAME];
+            struct Node* next;
+        } Node;
+
+        typedef struct User {
+            char name[MAX_NAME];
+            Node* friends;  // Adjacency list
+            bool active;
+            UserProfile profile;
+            FriendRequest pendingRequests[MAX_PENDING_REQUESTS];
+            int pendingRequestCount;
+        } User;
+
+        typedef struct Graph {
+            User users[MAX_USERS];
+            int user_count;
+            Group groups[MAX_GROUPS];
+            int group_count;
+        } Graph;
+        ```
+
+2.2 Profile Management
+    ```c
+    typedef struct UserProfile {
+        char bio[MAX_BIO];
+        char location[MAX_LOCATION];
+        time_t joinDate;
+        int age;
+    } UserProfile;
+    ```
+
+2.3 Group System
+    ```c
+    typedef struct Group {
+        char name[MAX_GROUP_NAME];
+        char members[MAX_USERS][MAX_NAME];
+        char admin[MAX_NAME];
+        int memberCount;
+        bool active;
+    } Group;
+    ```
+
+2.4 Friend Request System
+    ```c
+    typedef struct FriendRequest {
+        char from[MAX_NAME];
+        char to[MAX_NAME];
+        FriendRequestStatus status;
+        time_t timestamp;
+    } FriendRequest;
+    ```
+
+3. ALGORITHMS AND IMPLEMENTATIONS
+-------------------------------
+
+3.1 Graph Traversal
+    - Breadth-First Search (BFS)
+    - Used in:
+        * Finding shortest paths
+        * Network recommendations
+        * Mutual friend discovery
+    Implementation approach:
+    ```
+    1. Initialize queue and visited array
+    2. Start from source node
+    3. Visit all adjacent nodes
+    4. Track parent nodes for path reconstruction
+    5. Continue until target found or queue empty
+    ```
+
+3.2 Friend Recommendation Algorithm
+    1. Find all friends-of-friends
+    2. Count mutual connections
+    3. Sort by mutual friend count
+    4. Filter out existing friends
+    5. Present top recommendations
+
+3.3 Clique Detection
+    - Identifies fully connected subgraphs
+    - Minimum size: 3 users
+    - Implementation:
+        * Iterative search
+        * Check all possible combinations
+        * Verify full connectivity
+
+3.4 Network Visualization
+    - ASCII art-based representation
+    - Hierarchical layout algorithm
+    - Shows:
+        * Direct connections
+        * Second-degree connections
+        * Group memberships
+        * Profile information
+
+4. DATA PERSISTENCE SYSTEM
+-------------------------
+
+4.1 File Structure
+    /social_network_data/
+    ├── users.dat      - User accounts and status
+    ├── profiles.dat   - User profiles
+    ├── friendships.dat - Connection data
+    ├── groups.dat     - Group information
+    └── requests.dat   - Pending friend requests
+
+4.2 File Formats
+    - Binary data storage
+    - Direct structure mapping
+    - Version compatibility
+    - Error checking
+
+4.3 Data Operations
+    - Load on startup
+    - Save on exit
+    - Atomic updates
+    - Error recovery
+
+5. MEMORY MANAGEMENT
+-------------------
+
+5.1 Static Allocation
+    - User array
+    - Group array
+    - Request queues
+    - Fixed-size strings
+
+5.2 Dynamic Allocation
+    - Adjacency lists
+    - Temporary buffers
+    - Path finding arrays
+
+5.3 Memory Cleanup
+    - Systematic deallocation
+    - Resource tracking
+    - Memory leak prevention
+
+6. PERFORMANCE CONSIDERATIONS
+---------------------------
+
+6.1 Time Complexity
+    - Add/Remove User: O(1)
+    - Add/Remove Friendship: O(1)
+    - Find User: O(n)
+    - Shortest Path: O(V + E)
+    - Clique Detection: O(V³)
+    - Recommendations: O(V²)
+
+6.2 Space Complexity
+    - Adjacency Lists: O(V + E)
+    - User Profiles: O(V)
+    - Group Data: O(G * V)
+    - Total: O(V + E + G*V)
+
+Where:
+- V = Number of users
+- E = Number of friendships
+- G = Number of groups
+
+7. ERROR HANDLING
+----------------
+
+7.1 Input Validation
+    - Name length checks
+    - Character validation
+    - Duplicate detection
+    - Relationship verification
+
+7.2 Memory Checks
+    - Allocation success
+    - Buffer overflows
+    - Array bounds
+    - Null pointers
+
+7.3 File Operations
+    - Access permissions
+    - Disk space
+    - File corruption
+    - Recovery procedures
+
+8. SYSTEM LIMITATIONS
+--------------------
+
+8.1 Fixed Constraints
+    - MAX_USERS: 100
+    - MAX_NAME: 50 characters
+    - MAX_GROUPS: 20
+    - MAX_PENDING_REQUESTS: 50
+
+8.2 Performance Limits
+    - Graph operations scale with user count
+    - File I/O dependent on system
+    - Memory usage grows with connections
+
+9. EXTENSIBILITY
+---------------
+
+9.1 Modular Design
+    - Separated core functionality
+    - Clean interfaces
+    - Independent components
+    - Easy to extend
+
+9.2 Possible Extensions
+    - Database integration
+    - Network protocols
+    - GUI interface
+    - Advanced algorithms
+    - Real-time updates
+
+10. TESTING
+----------
+
+10.1 Test Scripts
+    - Basic network setup
+    - Complex scenarios
+    - Edge cases
+    - Performance testing
+
+10.2 Validation
+    - Memory leaks
+    - Data consistency
+    - Error handling
+    - User experience

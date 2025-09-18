@@ -1,0 +1,176 @@
+SOCIAL NETWORK SYSTEM - SAMPLE DATA AND COMMANDS
+===========================================
+
+1. BASIC USER MANAGEMENT
+-----------------------
+# Add users
+add_user John
+add_user Emma
+add_user Michael
+add_user Sarah
+add_user David
+add_user Lisa
+add_user Alex
+add_user Rachel
+add_user Tom
+add_user Sophie
+
+# Set user profiles (format: set_profile <name> <age> <location>,<bio>)
+set_profile John 25 "New York,Software Engineer who loves coding and coffee"
+set_profile Emma 28 "San Francisco,UX Designer and art enthusiast"
+set_profile Michael 30 "Boston,Data Scientist and machine learning expert"
+set_profile Sarah 27 "Chicago,Marketing Manager and social media specialist"
+set_profile David 32 "Seattle,Product Manager with startup experience"
+
+2. FRIENDSHIP MANAGEMENT
+-----------------------
+# Add direct friendships
+add_friendship John Emma
+add_friendship John Michael
+add_friendship Emma Sarah
+add_friendship Michael David
+add_friendship Sarah Lisa
+add_friendship David Alex
+add_friendship Lisa Rachel
+add_friendship Alex Tom
+add_friendship Rachel Sophie
+add_friendship Tom Sophie
+
+# Send friend requests
+send_request John Sarah
+send_request Emma Michael
+send_request David Lisa
+send_request Alex Rachel
+
+# Accept/Reject requests
+show_requests Sarah
+accept_request John Sarah
+show_requests Michael
+reject_request Emma Michael
+
+3. GROUP MANAGEMENT
+------------------
+# Create groups
+create_group TechTeam John
+create_group DesignCrew Emma
+create_group DataScience Michael
+
+# Add members to groups
+add_to_group TechTeam David
+add_to_group TechTeam Alex
+add_to_group DesignCrew Sarah
+add_to_group DesignCrew Lisa
+add_to_group DataScience Tom
+add_to_group DataScience Sophie
+
+4. ANALYSIS COMMANDS
+-------------------
+# View network information
+stats
+visualize John
+visualize Emma
+
+# Find mutual friends
+mutual_friends John Emma
+mutual_friends Sarah Lisa
+mutual_friends David Alex
+
+# Get recommendations
+recommend John
+recommend Emma
+recommend Michael
+
+# Find shortest paths
+shortest_path John Sophie
+shortest_path Emma David
+shortest_path Michael Rachel
+
+# Find social groups
+find_cliques
+
+5. SAMPLE SCENARIOS
+------------------
+Scenario 1: Professional Network
+------------------------------
+add_user Alice
+add_user Bob
+add_user Charlie
+set_profile Alice 30 "Silicon Valley,Tech Lead at StartupX"
+set_profile Bob 28 "San Francisco,Frontend Developer"
+set_profile Charlie 32 "Seattle,DevOps Engineer"
+add_friendship Alice Bob
+add_friendship Bob Charlie
+create_group DevTeam Alice
+add_to_group DevTeam Bob
+add_to_group DevTeam Charlie
+
+Scenario 2: Social Circle
+------------------------
+add_user Maya
+add_user Peter
+add_user Julia
+add_user Sam
+set_profile Maya 24 "Los Angeles,Photographer"
+set_profile Peter 26 "New York,Music Producer"
+set_profile Julia 25 "Miami,Dance Instructor"
+set_profile Sam 27 "Nashville,Singer/Songwriter"
+add_friendship Maya Peter
+add_friendship Peter Julia
+add_friendship Julia Sam
+add_friendship Sam Maya
+create_group ArtistGroup Maya
+add_to_group ArtistGroup Peter
+add_to_group ArtistGroup Julia
+add_to_group ArtistGroup Sam
+
+6. FUNCTION REFERENCE
+--------------------
+Core Functions:
+- addUser(graph, name) - Add a new user
+- removeUser(graph, name) - Remove a user
+- addFriendship(graph, user1, user2) - Create friendship
+- removeFriendship(graph, user1, user2) - Remove friendship
+- findMutualFriends(graph, user1, user2) - Find mutual friends
+- recommendPeopleYouMayKnow(graph, username) - Get friend recommendations
+- shortestPathBFS(graph, start, end) - Find shortest connection
+- findCliques(graph) - Find social groups
+
+Profile Management:
+- updateUserProfile(graph, username, profile) - Update profile
+- displayUserProfile(graph, username) - Show profile
+
+Friend Request System:
+- sendFriendRequest(graph, from, to) - Send request
+- respondToFriendRequest(graph, from, to, accept) - Accept/reject request
+- displayPendingRequests(graph, username) - Show pending requests
+
+Group Management:
+- createGroup(graph, name, admin) - Create new group
+- addUserToGroup(graph, group, user) - Add member to group
+- displayGroupMembers(graph, name) - Show group members
+
+Visualization:
+- visualizeFriendNetwork(graph, username) - Show network graph
+- displayNetworkStats(graph) - Show network statistics
+
+Data Persistence:
+- saveGraphToFiles(graph) - Save all data
+- loadGraphFromFiles(graph) - Load saved data
+
+7. TESTING SEQUENCE
+------------------
+1. Add basic users and set profiles
+2. Create some friendships
+3. Send and accept friend requests
+4. Create groups and add members
+5. Run analysis commands
+6. Exit and restart to verify data persistence
+7. Add more users and connections
+8. Test visualization and statistics
+9. Test mutual friends and recommendations
+
+Remember:
+- Use 'help' to see available commands
+- Use 'exit' to save and quit
+- Data is automatically saved when exiting
+- Previous data is loaded when starting

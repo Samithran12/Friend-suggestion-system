@@ -1,0 +1,89 @@
+# Test Script 2: Complex Social Network
+
+# Tech Industry Professionals
+
+
+# Set rich profiles
+set_profile Alice 27 "Seattle,Tech Lead at InnovateCorp | AI Specialist"
+set_profile Bob 29 "Portland,Senior Full-Stack Developer | Open Source Contributor"
+set_profile Charlie 31 "Vancouver,UX/UI Design Director | Design Systems Expert"
+set_profile Diana 26 "Austin,Product Marketing Manager | Growth Strategist"
+set_profile Eva 30 "Boston,Data Science Lead | ML Researcher"
+set_profile Frank 28 "Chicago,DevOps Engineer | Cloud Architecture"
+set_profile Grace 32 "San Francisco,Product Manager | Agile Coach"
+set_profile Henry 29 "New York,Frontend Architect | Web Performance"
+set_profile Ivy 31 "London,Backend Engineer | System Design"
+set_profile Jack 33 "Toronto,Security Specialist | Privacy Expert"
+set_profile Kate 28 "Berlin,Mobile Developer | Cross-platform Expert"
+set_profile Liam 30 "Dublin,QA Lead | Test Automation"
+
+# Create complex friendship network
+add_friendship Alice Bob
+add_friendship Alice Charlie
+add_friendship Alice Diana
+add_friendship Bob Charlie
+add_friendship Bob Eva
+add_friendship Charlie Diana
+add_friendship Charlie Frank
+add_friendship Diana Grace
+add_friendship Eva Frank
+add_friendship Eva Grace
+add_friendship Frank Henry
+add_friendship Grace Henry
+add_friendship Grace Ivy
+add_friendship Henry Jack
+add_friendship Ivy Kate
+add_friendship Jack Kate
+add_friendship Kate Liam
+add_friendship Liam Alice
+
+# Create multiple interconnected groups
+create_group TechLeaders Alice
+add_to_group TechLeaders Eva
+add_to_group TechLeaders Grace
+add_to_group TechLeaders Henry
+
+create_group DesignCrew Charlie
+add_to_group DesignCrew Bob
+add_to_group DesignCrew Diana
+add_to_group DesignCrew Grace
+add_to_group DesignCrew Kate
+
+create_group DevOpsTeam Frank
+add_to_group DevOpsTeam Bob
+add_to_group DevOpsTeam Eva
+add_to_group DevOpsTeam Ivy
+add_to_group DevOpsTeam Jack
+
+create_group MobileDev Kate
+add_to_group MobileDev Henry
+add_to_group MobileDev Liam
+add_to_group MobileDev Alice
+
+# Send some friend requests to show pending connections
+send_request Alice Eva
+send_request Bob Grace
+send_request Charlie Ivy
+send_request Diana Jack
+send_request Eva Liam
+
+# Analyze the complex network
+stats
+visualize Alice
+visualize Charlie
+mutual_friends Alice Charlie
+mutual_friends Eva Grace
+recommend Bob
+recommend Diana
+shortest_path Alice Kate
+shortest_path Bob Liam
+find_cliques
+
+# Show group information
+show_group TechLeaders
+show_group DesignCrew
+show_group DevOpsTeam
+show_group MobileDev
+
+# Exit to save data
+exit
